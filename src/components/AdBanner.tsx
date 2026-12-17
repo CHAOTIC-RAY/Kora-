@@ -1,10 +1,19 @@
 import { Capacitor } from "@capacitor/core";
 import { ExternalLink } from "lucide-react";
+import AdsterraBanner from "./AdsterraBanner";
+import { parseStandardBannerUrl, type AdsterraEnv } from "../lib/ads/adsterraBanner";
 import { resolveSponsor, type SponsorEnv } from "../lib/ads/sponsorConfig";
 
 export default function AdBanner({ placement }: { placement: "library" }) {
-  const env = import.meta.env as SponsorEnv;
-  const sponsor = resolveSponsor(env, { native: Capacitor.isNativePlatform(), placement });
+  const env = import.meta.env as SponsorEnv & AdsterraEnv;
+  const native = Capacitor.isNativePlatform();
+  const desktopSize = env.VITE_KORA_ADSTERRA_DESKTOP_SIZE === "468x60" ? "468x60" : "728x90";
+  if (!native && env.VITE_KORA_AD_MODE === "adsterra" && env.VITE_KORA_ADSTERRA_APPROVED === "true" &&
+    (parseStandardBannerUrl(env.VITE_KORA_ADSTERRA_MOBILE_CODE_URL, "320x50") ||
+      parseStandardBannerUrl(env.VITE_KORA_ADSTERRA_DESKTOP_CODE_URL, desktopSize))) {
+    return <AdsterraBanner env={env} />;
+  }
+  const sponsor = resolveSponsor(env, { native, placement });
   if (!sponsor) return null;
 
   const card = (
