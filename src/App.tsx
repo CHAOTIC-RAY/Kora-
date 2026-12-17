@@ -74,6 +74,7 @@ const DailyReminderModal = lazy(() => import("./components/DailyReminderModal"))
 import KoraLoading from "./components/KoraLoading";
 import PwaLifecycleBanner from "./components/PwaLifecycleBanner";
 import ApkUpdateBanner from "./components/ApkUpdateBanner";
+import AdBanner from "./components/AdBanner";
 import ApkFooterLink from "./components/ApkFooterLink";
 import InstallView from "./components/InstallView";
 const AnnotationsHub = lazy(() => import("./components/AnnotationsHub"));
@@ -3223,6 +3224,9 @@ export default function App() {
             onSearchTrigger={handleSearchDiscover}
             onBookUpdated={handleBookUpdated}
           />
+          {activeTab === "library" && !activeBook && !audiobookPlayback && (
+            <AdBanner placement="library" />
+          )}
           </Suspense>
                   </div>
         )}
